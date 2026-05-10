@@ -141,7 +141,41 @@ The alert was successfully triggered as shown below.
   <img src="../images/customruletrigger.png" width="1300"/>
 </p>
 
+# Additions
 
+<br>
+
+## Auditd
+
+In order to see the actual typed commands in the Linux logs, I need to install **Auditd** and configure it. Without it, Elastic Agent can only capture login events and basic authentication logs, but cannot see what commands were executed on the system. I'll add it through Linux Policies and individually install it on my desired machines.
+
+<br>
+
+<p align="center">
+  <img src="../images/auditd.png" width="400"/>
+</p>
+
+<br>
+
+Once added, we should add the rules we want to trigger. Since it comes with no rules by default, we have to add them manually. I chose a few to play around with.
+
+<br>
+
+<p align="center">
+  <img src="../images/rules_created.png" width="500"/>
+</p>
+
+<br>
+
+Now I'll try and simulate an attempt on `/etc/passwd` from the Ubuntu server. We should see this in the logs:
+
+<br>
+
+<p align="center">
+  <img src="../images/logdcommand.png" width="500"/>
+</p>
+
+<br>
 
 
 
