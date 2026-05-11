@@ -149,6 +149,8 @@ The alert was successfully triggered as shown below.
 
 In order to see the actual typed commands in the Linux logs, I need to install **Auditd** and configure it. Without it, Elastic Agent can only capture login events and basic authentication logs, but cannot see what commands were executed on the system. I'll add it through Linux Policies and individually install it on my desired machines.
 
+> **Note:** Auditd does much more than just capturing the commands a user types, it provides broad visibility into system activity at the kernel level. However, for the purpose of this test, I wanted to focus only on that specific capability.
+
 <br>
 
 <p align="center">
